@@ -28,16 +28,11 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build && react-snapshot",
+    "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
-  "reactSnapshot": {
-    "exclude": [
-      "/resume"
-    ],
-    "snapshotDelay": 1000
-  },
+
   "eslintConfig": {
     "extends": "react-app"
   },
