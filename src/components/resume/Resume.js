@@ -72,7 +72,8 @@ function Resume() {
     setError('');
     setSuccess('');
     try {
-      const res = await fetch('/api/resume/request-otp', {
+      const API_URL = process.env.REACT_APP_API_URL;
+      const res = await fetch(`${API_URL}/api/resume/request-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -124,7 +125,8 @@ function Resume() {
     setError('');
     setSuccess('');
     try {
-      const res = await fetch('/api/resume/verify-otp', {
+      const API_URL = process.env.REACT_APP_API_URL;
+      const res = await fetch(`${API_URL}/api/resume/verify-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, code: otp }),
