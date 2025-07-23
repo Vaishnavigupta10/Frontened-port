@@ -1,7 +1,12 @@
 {
-    "name": "Mark Tan | Angeles, Philippines",
-    "short_name": "taniyow.vercel.app",
+    "name": "Vaishnavi Gupta | Full-Stack Coder | Mirzapur, India",
+    "short_name": "vaishnavigupta.vercel.app",
     "icons": [
+        {
+            "src": "/logo.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        },
         {
             "src": "/android-chrome-192x192.png",
             "sizes": "192x192",

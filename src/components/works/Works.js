@@ -8,11 +8,11 @@ import { TextDecrypt } from "../content/TextDecrypt";
 import './Works.css';
 
 // Import ../../assets/recentprojects/
-import Portfolio from '../../assets/recentprojects/react-portfolio.png';
-import Veritru from '../../assets/recentprojects/veritru.png';
-import Lofo from '../../assets/recentprojects/lofo.png';
-import Startup from '../../assets/recentprojects/startup.png';
-import Lacalle from '../../assets/recentprojects/lacalle.png';
+import Portfolio from '../../assets/recentprojects/Portfolio2.png';
+import ReactPortfolio from '../../assets/recentprojects/Portfolio.png';
+import CareSync from '../../assets/recentprojects/CareSync.png';
+import GreenCart from '../../assets/recentprojects/GreenCart.png';
+import SafeDrive from '../../assets/recentprojects/SafeDrive.png';
 
 const useStyles = makeStyles((theme) => ({
   main: {
@@ -25,50 +25,52 @@ const useStyles = makeStyles((theme) => ({
 export const Works = () => {
   const classes = useStyles();
   const [projects, setProjects] = useState([
-    { 
-      id: 1,
-      title: 'React Portfolio', 
-      description: `Designed and developed a ReactJS portfolio 
-      with fancy 3D animations using Three.js for 
-      the background element.`,
-      alter: 'React Portfolio',
-      image: `${Portfolio}`,
-    },
-    { 
-      id: 2,
-      title: 'VeriTru Project', 
-      description: `An advocacy project website built using
-      MEAN stack with fact-checking tool to promote actions against
-      fake news.`,
-      alter: 'VeriTru Project',
-      image: `${Veritru}`,
-    },
-    { 
-      id: 3,
-      title: 'LoFo Project', 
-      description: `Logistics and Forwarding website built using
-      ReactJS to design and develop its front-end.`,
-      alter: 'LoFo Project',
-      image: `${Lofo}`,
-    },
-    { 
-      id: 4,
-      title: 'Startup Project', 
-      description: `A website portfolio project for the Startup Dev Team
-      built using MEVN stack to demonstrate the CRUD capabilities of the tech stack.`,
-      alter: 'Startup Project',
-      image: `${Startup}`,
-    },
-    { 
-      id: 5,
-      title: 'LaCalle Cafe', 
-      description: `A website project for the La Calle Cafe business
-      built using Wordpress and PHP with integrated SEO tools to help
-      the business ramp up its prospects and lead generation.`,
-      alter: 'Startup Project',
-      image: `${Lacalle}`,
-    },
-  ]);
+  { 
+    id: 1,
+    title: 'Portfolio Website', 
+    description: `Built a personal portfolio using HTML, CSS, and JavaScript 
+    featuring responsive design, interactive sections, and smooth animations 
+    to showcase projects and achievements.`,
+    alter: 'HTML Portfolio',
+    image: `${Portfolio}`,
+  },
+  { 
+    id: 2,
+    title: 'React Portfolio', 
+    description: `Developed an advanced portfolio using React.js, integrating 
+    modular components, project filtering, certification timeline, and an animated 
+    contact form with backend support.`,
+    alter: 'React Portfolio',
+    image: `${ReactPortfolio}`,
+  },
+  { 
+    id: 3,
+    title: 'CareSync - Doctor Appointment System', 
+    description: `A React.js-based telehealth platform enabling 500+ virtual 
+    consultations with real-time booking and secure patient-doctor interactions.`,
+    alter: 'CareSync Project',
+    image: `${CareSync}`,
+  },
+  { 
+    id: 4,
+    title: 'GreenCart - Grocery Delivery App', 
+    description: `Real-time grocery ordering application built with React.js 
+    and Firebase featuring cart sync, product listings, and secure user 
+    authentication.`,
+    alter: 'GreenCart Project',
+    image: `${GreenCart}`,
+  },
+  { 
+    id: 5,
+    title: 'SafeDrive - File Storage System', 
+    description: `A secure cloud-based file upload and storage platform 
+    created using HTML, CSS, JavaScript, and Firebase with login and 
+    real-time access functionality.`,
+    alter: 'SafeDrive Project',
+    image: `${SafeDrive}`,
+  },
+]
+);
 
   return (
     <section id="works">

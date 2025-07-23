@@ -1,10 +1,10 @@
 {
-  "name": "react-portfolio",
+  "name": "vaishnavi-portfolio",
   "version": "0.1.0",
-  "homepage": "",
-  "description": "A clean and customizable ReactJS portfolio template for fellow developers. Credits to Jo Lienhoop!",
-  "repository": "https://github.com/taniyow/react-portfolio",
-  "author": "Mark Tan <markcmtan@gmail.com>",
+  "homepage": "https://vaishnavigupta.vercel.app/",
+  "description": "A clean and customizable ReactJS portfolio for Vaishnavi Gupta - Full-Stack Coder",
+  "repository": "https://github.com/Vaishnavigupta10/react-portfolio",
+  "author": "Vaishnavi Gupta <vaishnavigupta.10aug@gmail.com>",
   "license": "MIT",
   "dependencies": {
     "@emailjs/browser": "^3.6.2",
