@@ -5,10 +5,11 @@ import { Hidden } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import DisplacementSphere from '../components/background/DisplacementSphere';
 import { ThemeToggle } from '../components/theme/ThemeToggle';
-import { Resume } from '../components/resume/Resume';
+import Resume from '../components/resume/Resume';
 import { SocialIcons } from '../components/content/SocialIcons';
 import { SpeedDials } from '../components/speedDial/SpeedDial';
 import { SideNavbar } from '../components/nav/SideNavbar';
+import Skills from '../components/skills/Skills';
 import { Works } from '../components/works/Works';
 import { About } from '../components/about/About';
 import { Contact } from '../components/contact/Contact';
@@ -40,6 +41,7 @@ export const Home = () => {
         <Resume />
       </div>
       <SideNavbar />
+      <Skills />
       <Works />
       <About />
       <Contact />

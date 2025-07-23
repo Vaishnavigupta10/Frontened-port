@@ -27,7 +27,7 @@ export const About = () => {
 
   return (
     <section id="about">
-      <Container component="main" className={classes.main} maxWidth="md">
+      <Container component="main" className={classes.main} maxWidth={false} style={{ maxWidth: '100vw', padding: 0 }}>
         <div className="about">
           <div className="_img"
             style={{ 

@@ -23,30 +23,61 @@ const useStyles = makeStyles((theme) => ({
 export const SocialIcons = () => {
   const classes = useStyles();
 
-  const socialItems = Resume.basics.profiles.map((socialItem) => (
-    <Link
-      href={socialItem.url}
-      key={socialItem.network.toLowerCase()}
-      target='_blank'
-      rel='noopener noreferrer'
-      underline='none'
-      color='inherit'
-    >
-      <Tooltip
-        title={socialItem.username}
-        placement='left'
-        TransitionComponent={Zoom}
-      >
-        <IconButton
-          color='inherit'
-          aria-label={socialItem.network}
-          className={classes.iconButton}
+  const socialItems = Resume.basics.profiles.map((socialItem) => {
+    // Special handler for Email icon
+    if (socialItem.network.toLowerCase() === 'email') {
+      return (
+        <a
+          href="#"
+          key={socialItem.network.toLowerCase()}
+          onClick={e => {
+            e.preventDefault();
+            window.open('https://mail.google.com/mail/?view=cm&to=vaishji075@gmail.com');
+          }}
+          style={{ textDecoration: 'none', color: 'inherit' }}
         >
-          <i className={`${classes.icon} ${socialItem.x_icon}`}></i>
-        </IconButton>
-      </Tooltip>
-    </Link>
-  ));
+          <Tooltip
+            title={socialItem.username}
+            placement='left'
+            TransitionComponent={Zoom}
+          >
+            <IconButton
+              color='inherit'
+              aria-label={socialItem.network}
+              className={classes.iconButton}
+            >
+              <i className={`${classes.icon} ${socialItem.x_icon}`}></i>
+            </IconButton>
+          </Tooltip>
+        </a>
+      );
+    }
+    // Default for other icons
+    return (
+      <Link
+        href={socialItem.url}
+        key={socialItem.network.toLowerCase()}
+        target='_blank'
+        rel='noopener noreferrer'
+        underline='none'
+        color='inherit'
+      >
+        <Tooltip
+          title={socialItem.username}
+          placement='left'
+          TransitionComponent={Zoom}
+        >
+          <IconButton
+            color='inherit'
+            aria-label={socialItem.network}
+            className={classes.iconButton}
+          >
+            <i className={`${classes.icon} ${socialItem.x_icon}`}></i>
+          </IconButton>
+        </Tooltip>
+      </Link>
+    );
+  });
 
   return <div className={classes.socialIcons}>{socialItems}</div>;
 };

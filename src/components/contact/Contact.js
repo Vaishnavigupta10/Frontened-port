@@ -6,7 +6,7 @@ import { makeStyles } from "@material-ui/core/styles";
 import { TextDecrypt } from "../content/TextDecrypt";
 import Swal from 'sweetalert2';
 
-import emailjs from '@emailjs/browser';
+
 
 import './Contact.css';
 
@@ -33,30 +33,45 @@ export const Contact = () => {
 
   const form = useRef();
 
-  const sendEmail = (e) => {
-    e.preventDefault();
 
-    emailjs.sendForm('service_8bezxog', 'template_jmsk313', form.current, 'knwNTK4YU4K30HYMd')
-      .then((result) => {
-          console.log(result.text);
-      }, (error) => {
-          console.log(error.text);
+  const sendEmail = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form.current);
+    const data = Object.fromEntries(formData.entries());
+    // Simple frontend validation
+    if (!data.name || !data.email || !data.phone || !data.subject || !data.message) {
+      Swal.fire({ icon: 'error', title: 'All fields are required!' });
+      return;
+    }
+    try {
+      const response = await fetch('http://localhost:5000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
       });
-    Swal.fire({
-      position: 'center',
-      icon: 'success',
-      title: 'You have sent an email!',
-      showConfirmButton: false,
-      timer: 1500
-    })
-    e.target.reset()
+      const result = await response.json();
+      if (result.success) {
+        Swal.fire({
+          position: 'center',
+          icon: 'success',
+          title: 'You have sent an email!',
+          showConfirmButton: false,
+          timer: 1500
+        });
+        e.target.reset();
+      } else {
+        Swal.fire({ icon: 'error', title: result.error || 'Failed to send!' });
+      }
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Server error. Please try again later.' });
+    }
   };
 
 
 
     return (
       <section id="contact">
-        <Container component="main" className={classes.main} maxWidth="md">
+        <Container component="main" className={classes.main} maxWidth={false} style={{ maxWidth: '100vw', padding: 0 }}>
           <div className="contact">
             <div className="_form_wrapper">
               <form ref={form} onSubmit={sendEmail} className={classes.form}>
@@ -70,7 +85,7 @@ export const Contact = () => {
                   className={classes.formfield}
                 />
                 <TextField
-                  id="outlined-password-input"
+                  id="outlined-email-input"
                   label="Email"
                   type="email"
                   size="small"
@@ -79,7 +94,25 @@ export const Contact = () => {
                   className={classes.formfield}
                 />
                 <TextField
-                  id="outlined-password-input"
+                  id="outlined-phone-input"
+                  label="Phone Number"
+                  type="tel"
+                  size="small"
+                  variant="filled"
+                  name="phone"
+                  className={classes.formfield}
+                />
+                <TextField
+                  id="outlined-subject-input"
+                  label="Subject"
+                  type="text"
+                  size="small"
+                  variant="filled"
+                  name="subject"
+                  className={classes.formfield}
+                />
+                <TextField
+                  id="outlined-message-input"
                   label="Message"
                   type="textarea"
                   size="small"
