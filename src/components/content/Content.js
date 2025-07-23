@@ -34,7 +34,8 @@ export const Content = () => {
             {`${FirstName} ${LastName}`}
         </Typography>
         <Typography variant="h1" component="h1" className={classes.jobs}>
-            {`${Resume.basics.job1} + `}
+            {`${Resume.basics.job1} +`}
+            <br />
             {`${Resume.basics.job2}`}
         </Typography>
       </div>
