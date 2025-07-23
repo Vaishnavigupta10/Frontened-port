@@ -1,0 +1,118 @@
+.resume-dialog {
+  padding: 2.5rem 2rem 2rem 2rem;
+  border-radius: 2.2rem 0.8rem 2.2rem 0.8rem / 1.5rem 2.2rem 1.5rem 2.2rem;
+  background: rgba(30, 35, 40, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.28), 0 1.5px 24px 0 rgba(0,188,212,0.10);
+  min-width: 320px;
+  max-width: 95vw;
+  border: 1.5px solid rgba(0,188,212,0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  overflow: hidden;
+}
+
+.resume-dialog-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  background: linear-gradient(90deg, #00e5ff 10%, #00bcd4 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.resume-dialog-input {
+  width: 100%;
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.2rem;
+  border: 1.5px solid #00bcd4;
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  outline: none;
+  transition: border 0.2s, background 0.2s;
+  box-shadow: 0 2px 8px rgba(0,188,212,0.04);
+  backdrop-filter: blur(6px);
+}
+.resume-dialog-input:focus {
+  border: 1.5px solid #00e5ff;
+  background: rgba(0,188,212,0.13);
+}
+
+.resume-dialog-label {
+  color: #00e5ff;
+  font-size: 1.08rem;
+  margin-bottom: 0.5rem;
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  text-shadow: 0 1px 8px rgba(0,188,212,0.10);
+}
+
+.resume-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin-top: 1.2rem;
+}
+
+.resume-dialog-cancel {
+  color: #ff7043;
+  font-weight: 600;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 0.1px;
+  border-radius: 0.7rem;
+  padding: 0.3rem 1.1rem;
+}
+.resume-dialog-cancel:hover {
+  color: #ff3d00;
+  background: rgba(255,112,67,0.08);
+}
+
+.resume-dialog-send {
+  color: #fff;
+  background: linear-gradient(90deg, #00bcd4 60%, #00e5ff 100%);
+  border: none;
+  border-radius: 1.1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.7rem 1.7rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 0 2px 8px rgba(0,188,212,0.10);
+}
+.resume-dialog-send:disabled {
+  background: #555;
+  color: #bbb;
+  cursor: not-allowed;
+}
+.resume-dialog-send:not(:disabled):hover {
+  background: linear-gradient(90deg, #00e5ff 60%, #00bcd4 100%);
+  color: #222;
+}
+@media (max-width: 480px) {
+  .resume-dialog {
+    min-width: 90vw;
+    padding: 1.2rem 0.5rem 1.2rem 0.5rem;
+    border-radius: 1.2rem;
+  }
+  .resume-dialog-title {
+    font-size: 1.2rem;
+  }
+  .resume-dialog-input {
+    font-size: 0.98rem;
+    padding: 0.7rem 0.7rem;
+  }
+}

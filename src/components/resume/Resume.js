@@ -3,6 +3,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import { Typography, Button, Dialog, DialogTitle, DialogContent, DialogActions, TextField, CircularProgress } from '@material-ui/core';
 import { TextDecrypt } from '../content/TextDecrypt';
 import { ResumeIcon } from '../content/ResumeButton';
+import './ResumeDialog.css';
 
 const useStyles = makeStyles((theme) => ({
   footerText: {
@@ -159,7 +160,7 @@ function Resume() {
           <TextDecrypt text={' Resume'} />
         </Typography>
       </div>
-      <Dialog open={open} onClose={handleClose}>
+      <Dialog open={open} onClose={handleClose} PaperProps={{ className: 'resume-dialog' }}>
         <DialogTitle>Download Resume</DialogTitle>
         <DialogContent className={classes.dialogContent}>
           {!otpSent ? (
