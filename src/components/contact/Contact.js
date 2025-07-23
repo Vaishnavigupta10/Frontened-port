@@ -3,7 +3,7 @@ import React from "react";
 import { useRef } from "react";
 import { Container, Typography, TextField, Button } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
-import { TextDecrypt } from "../content/TextDecrypt";
+
 import Swal from 'sweetalert2';
 
 
@@ -130,7 +130,7 @@ export const Contact = () => {
               </form>
             </div>
             <h1 className="contact_msg">
-              <TextDecrypt text={greetings}/>
+              {greetings}
             </h1>
           </div>
         </Container>

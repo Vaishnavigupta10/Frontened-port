@@ -3,7 +3,7 @@ import React from "react";
 import { useState } from "react";
 import { Container } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
-import { TextDecrypt } from "../content/TextDecrypt";
+
 
 import './Works.css';
 
@@ -97,7 +97,7 @@ export const Works = () => {
             </div>
             <div className="__content_wrapper">
               <h3 className="title">
-                <TextDecrypt text={ project.id + '. ' + project.title } />
+                { project.id + '. ' + project.title }
               </h3>
               <p className="description">
                 { project.description }

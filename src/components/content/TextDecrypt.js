@@ -1,23 +1,4 @@
-import React, { useEffect } from "react";
-import { useDencrypt } from "use-dencrypt-effect";
 
-const decryptOptions = {
-    chars: [
-        "-",
-        ".",
-        "/",
-        "*",
-        "!",
-        "?",
-        "#",
-        "%",
-        "&",
-        "@",
-        "$",
-        "€",
-        "(",
-        ")",
-        "[",
         "]",
         "{",
         "}",

@@ -1,7 +1,7 @@
 import React from "react";
 import { Container, useTheme } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
-import { TextDecrypt } from "../content/TextDecrypt";
+
 
 import './Skills.css';
 
@@ -52,7 +52,7 @@ function Skills() {
           <div className="skill-card" key={category.id}>
             <div className="skill-content">
               <h3 className="skill-title">
-                <TextDecrypt text={category.title} />
+                {category.title}
               </h3>
               <div className="skills-list">
                 {category.skills.map((skill, index) => (

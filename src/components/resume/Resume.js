@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import { Typography, Button, Dialog, DialogTitle, DialogContent, DialogActions, TextField, CircularProgress } from '@material-ui/core';
-import { TextDecrypt } from '../content/TextDecrypt';
+
 import { ResumeIcon } from '../content/ResumeButton';
 import './ResumeDialog.css';
 
@@ -159,7 +159,7 @@ function Resume() {
       <div className={classes.footerText} onClick={handleOpen}>
         <ResumeIcon />
         <Typography component='span'>
-          <TextDecrypt text={' Resume'} />
+          {' Resume'}
         </Typography>
       </div>
       <Dialog open={open} onClose={handleClose} PaperProps={{ className: 'resume-dialog' }}>
