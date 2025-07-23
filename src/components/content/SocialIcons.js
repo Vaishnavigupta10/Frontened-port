@@ -28,12 +28,8 @@ export const SocialIcons = () => {
     if (socialItem.network.toLowerCase() === 'email') {
       return (
         <a
-          href="#"
+          href="mailto:vaishji075@gmail.com"
           key={socialItem.network.toLowerCase()}
-          onClick={e => {
-            e.preventDefault();
-            window.open('https://mail.google.com/mail/?view=cm&to=vaishji075@gmail.com');
-          }}
           style={{ textDecoration: 'none', color: 'inherit' }}
         >
           <Tooltip
