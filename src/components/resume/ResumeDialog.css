@@ -1,29 +1,5 @@
-/* Modern, curvy, transparent dialog box styling for ResumeDialog */
-
-.resume-dialog {
-  background: rgba(255, 255, 255, 0.85); /* semi-transparent white */
-  border-radius: 2rem;
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 2rem 2.5rem;
-  max-width: 500px;
-  margin: auto;
-  transition: box-shadow 0.3s;
-}
-
-.resume-dialog:focus, .resume-dialog:active {
-  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.45);
-}
-
-@media (max-width: 600px) {
-  .resume-dialog {
-    padding: 1rem;
-    max-width: 95vw;
-  }
-}
-.resume-dialog {
+/* Target Material-UI Dialog Paper with resume-dialog class */
+.MuiDialog-paper.resume-dialog {
   padding: 2.5rem 2rem 2rem 2rem;
   border-radius: 2.2rem 0.8rem 2.2rem 0.8rem / 1.5rem 2.2rem 1.5rem 2.2rem;
   background: rgba(30, 35, 40, 0.45);
@@ -134,10 +110,23 @@
     border-radius: 1.2rem;
   }
   .resume-dialog-title {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
   .resume-dialog-input {
-    font-size: 0.98rem;
-    padding: 0.7rem 0.7rem;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.5rem;
+  }
+  .resume-dialog-actions {
+    gap: 0.7rem;
+    margin-top: 0.5rem;
+  }
+  .resume-dialog-cancel, .resume-dialog-send {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.5rem;
+  }
+  .resume-dialog-label {
+    font-size: 0.85rem;
+    margin-bottom: 0.2rem;
   }
 }

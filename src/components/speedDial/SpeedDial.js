@@ -2,12 +2,14 @@ import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import { SpeedDial, SpeedDialIcon, SpeedDialAction } from "@material-ui/lab";
 import Resume from "../../settings/resume.json";
+// Removed unused useIsMobile import
 
 const useStyles = makeStyles((theme) => ({
     speedDial: {
       position: "absolute",
-      top: theme.spacing(6),
-      right: theme.spacing(6),
+      top: theme.spacing(7),
+      right: theme.spacing(5),
+      zIndex: 1300,
     },
     iconColor: {
       color: theme.palette.foreground.default,
@@ -16,7 +18,6 @@ const useStyles = makeStyles((theme) => ({
 
 export const SpeedDials = () => {
     const classes = useStyles();
-
     const [open, setOpen] = React.useState(false);
 
     const handleClose = () => {
@@ -40,6 +41,8 @@ export const SpeedDials = () => {
         color="inherit"
       />
     ));
+
+    // Always show SpeedDial, including on mobile
 
     return (
       <>

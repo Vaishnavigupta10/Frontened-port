@@ -45,9 +45,13 @@ function Skills() {
     }
   ];
 
+  const isMobile = window.innerWidth <= 1024;
+  const style = isMobile
+    ? { alignItems: 'center', justifyContent: 'center' }
+    : { marginLeft: '6.5rem', marginRight: '6.5rem', alignItems: 'center', justifyContent: 'center' };
   return (
     <section id="skills">
-      <Container component="main" className={classes.main} maxWidth="md">
+      <Container component="main" className={classes.main} maxWidth="md" style={style}>
         {skillCategories.map((category) => (
           <div className="skill-card" key={category.id}>
             <div className="skill-content">

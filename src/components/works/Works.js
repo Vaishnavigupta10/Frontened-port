@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+
 import React from "react";
 import { useState } from "react";
 import { Container } from "@material-ui/core";
@@ -23,8 +23,9 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 export const Works = () => {
+  const isMobile = window.innerWidth <= 1024;
   const classes = useStyles();
-  const [projects, setProjects] = useState([
+  const [projects] = useState([
   { 
     id: 1,
     title: 'Portfolio Website', 
@@ -34,8 +35,8 @@ export const Works = () => {
     techStack: ['HTML', 'CSS', 'JavaScript'],
     alter: 'HTML Portfolio',
     image: `${Portfolio}`,
-    liveDemo: '#',
-    github: '#',
+    liveDemo: 'https://portfoliovishu.netlify.app/',
+    github: 'https://portfoliovishu.netlify.app/',
   },
   { 
     id: 2,
@@ -46,8 +47,8 @@ export const Works = () => {
     techStack: ['React.js', 'Material-UI', 'CSS'],
     alter: 'React Portfolio',
     image: `${ReactPortfolio}`,
-    liveDemo: '#',
-    github: '#',
+    liveDemo: 'https://portfoliovishu.netlify.app/',
+    github: 'https://portfoliovishu.netlify.app/',
   },
   { 
     id: 3,
@@ -87,9 +88,12 @@ export const Works = () => {
 ]
 );
 
+  const style = isMobile
+    ? { alignItems: 'center', justifyContent: 'center' }
+    : { alignItems: 'center', justifyContent: 'center' };
   return (
     <section id="works">
-      <Container component="main" className={classes.main} maxWidth="md">
+      <Container component="main" className={classes.main} maxWidth="md" style={style}>
         {projects.map((project) => (
           <div className="project" key={ project.id }>
             <div className="__img_wrapper">

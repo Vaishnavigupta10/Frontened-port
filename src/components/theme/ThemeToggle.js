@@ -1,4 +1,6 @@
 import React, { useContext } from "react";
+// Removed unused useLocation import
+// Removed unused useIsMobile import
 import { ThemeContext } from "./ThemeProvider";
 import { Tooltip, IconButton, Zoom } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
@@ -11,6 +13,7 @@ const useStyles = makeStyles((theme) => ({
     right: theme.spacing(6),
     height: "2.5rem",
     width: "2.5rem",
+    zIndex: 1300,
   },
   icon: {
     fontSize: "1.25rem",
@@ -20,7 +23,9 @@ const useStyles = makeStyles((theme) => ({
 export const ThemeToggle = () => {
     const { theme, toggleTheme } = useContext(ThemeContext);
     const classes = useStyles();
+  // Removed unused isMobile variable
 
+    // Always show ThemeToggle on all pages
     return (
       <Tooltip
         title={"Toggle theme"}

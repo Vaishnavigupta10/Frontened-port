@@ -11,8 +11,8 @@ const useStyles = makeStyles((theme) => ({
     justifyContent: "center",
   },
   logoSvg: {
-    width: "45px",
-    height: "45px",
+    width: "60px",
+    height: "60px",
     background: "transparent",
   },
 }));

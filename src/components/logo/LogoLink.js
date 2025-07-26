@@ -1,24 +1,41 @@
 import React from "react";
-import { Link, Tooltip, Zoom } from "@material-ui/core";
+import { Tooltip, Zoom } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
 import Resume from "../../settings/resume.json";
 import { Logo } from "./Logo";
 
 const useStyles = makeStyles((theme) => ({
   svg: {
-    position: "fixed",
     width: "50px",
     height: "50px",
-    top: theme.spacing(6),
-    left: theme.spacing(6),
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
+    zIndex: 2500,
+  },
+  desktop: {
+    position: "fixed",
+    top: theme.spacing(6),
+    left: theme.spacing(6),
+    transform: 'none',
   },
 }));
 
 export const LogoLink = () => {
   const classes = useStyles();
+  const [isMobile, setIsMobile] = React.useState(window.innerWidth <= 768);
+
+  React.useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+
+  // Do not render anything in mobile view, only desktop
+  if (isMobile) {
+    return null;
+  }
 
   return (
     <Tooltip
@@ -26,16 +43,9 @@ export const LogoLink = () => {
       placement="right"
       TransitionComponent={Zoom}
     >
-      <Link
-          variant="h6"
-          href={Resume.basics.url}
-          underline="none"
-          color="inherit"
-          noWrap
-          className={classes.svg}
-      >
+      <a href="https://portfoliovishu.netlify.app/" target="_blank" rel="noopener noreferrer" className={`${classes.svg} ${classes.desktop}`}> 
         <Logo />
-      </Link>
+      </a>
     </Tooltip>
   );
 };

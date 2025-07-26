@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+
 import React from "react";
 import { Container, Typography } from "@material-ui/core";
 import { makeStyles } from "@material-ui/core/styles";
@@ -11,9 +11,20 @@ import profile from '../../assets/profile.png';
 
 const useStyles = makeStyles((theme) => ({
   main: {
-    maxWidth: '100vw',
-    marginTop: '3em',
-    marginBottom: "auto",
+    width: '100vw',
+    minHeight: '100vh',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    margin: 0,
+    padding: 0,
+    boxSizing: 'border-box',
+    '@media (min-width: 1025px)': {
+      paddingRight: '4rem',
+    },
+    '@media (max-width: 1024px)': {
+      paddingRight: 0,
+    },
   },
 }));
 
@@ -27,7 +38,7 @@ export const About = () => {
 
   return (
     <section id="about">
-      <Container component="main" className={classes.main} maxWidth={false} style={{ maxWidth: '100vw', padding: 0 }}>
+      <Container component="main" className={classes.main} maxWidth={false}>
         <div className="about">
           <div className="_img"
             style={{ 
