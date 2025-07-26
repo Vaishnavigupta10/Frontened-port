@@ -7,7 +7,7 @@ import Resume from "../../settings/resume.json";
 const useStyles = makeStyles((theme) => ({
     speedDial: {
       position: "absolute",
-      top: theme.spacing(7),
+      top: theme.spacing(3),
       right: theme.spacing(5),
       zIndex: 1300,
     },

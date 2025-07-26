@@ -6,7 +6,6 @@ import { Home, Build, Work, Info, ContactMail } from "@material-ui/icons";
 
 
 const navActions = [
-  { icon: <Home />, name: "Home", href: "#" },
   { icon: <Build />, name: "Skills", href: "#skills" },
   { icon: <Work />, name: "Projects", href: "#works" },
   { icon: <Info />, name: "About", href: "#about" },
@@ -17,7 +16,7 @@ const navActions = [
 const useStyles = makeStyles((theme) => ({
   speedDial: {
     position: "absolute",
-    top: theme.spacing(6),
+    top: theme.spacing(3),
     left: theme.spacing(6),
     zIndex: 1300,
   },
