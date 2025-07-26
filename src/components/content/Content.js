@@ -47,7 +47,8 @@ export const Content = () => {
                 className={classes.jobs}
                 style={{ marginBottom: '1.5rem' }}
               >
-                <span>Full Stack + Developer</span>
+                <span>Full Stack +</span><br />
+                <span>Developer</span>
               </Typography>
           <Resume />
           <ThemeToggle />
@@ -72,7 +73,8 @@ export const Content = () => {
               component="h1"
               className={classes.jobs}
             >
-              <span>Full Stack + Developer</span>
+              <span>Full Stack +</span><br />
+              <span>Developer</span>
             </Typography>
                 </Typography>
           </div>

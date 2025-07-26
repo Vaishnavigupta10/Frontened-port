@@ -16,8 +16,8 @@ const navActions = [
 const useStyles = makeStyles((theme) => ({
   speedDial: {
     position: "absolute",
-    top: theme.spacing(3),
-    left: theme.spacing(6),
+    top: theme.spacing(1),
+    left: theme.spacing(5),
     zIndex: 1300,
   },
 }));
